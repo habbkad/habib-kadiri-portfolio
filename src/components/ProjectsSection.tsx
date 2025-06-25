@@ -53,7 +53,7 @@ const ProjectsSection = () => {
       technologies: ["React", "Redux", "node.js", "openAI", "Tailwind", "CSS"],
       image: ai_recipe,
       metrics: "In development",
-      url: "https://space-app-nine.vercel.app",
+      url: "https://recipe-rendezvous-kitchen-creator-9.vercel.app/",
       github: "https://github.com/habbkad/recipe-rendezvous-kitchen-creator",
     },
     {
