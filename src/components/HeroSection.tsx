@@ -44,14 +44,18 @@ const HeroSection = () => {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <Button
-                onClick={downloadCV}
-                size="lg"
-                className="group shadow-lg hover:shadow-xl transition-all duration-300"
-              >
-                <Download className="h-4 w-4 mr-2 group-hover:animate-bounce" />
-                Download CV
-              </Button>
+              <a href="/cv.pdf">
+                {" "}
+                <Button
+                  onClick={downloadCV}
+                  size="lg"
+                  className="group shadow-lg hover:shadow-xl transition-all duration-300"
+                >
+                  <Download className="h-4 w-4 mr-2 group-hover:animate-bounce" />
+                  Download CV
+                </Button>
+              </a>
+
               <Button
                 variant="outline"
                 onClick={scrollToContact}
