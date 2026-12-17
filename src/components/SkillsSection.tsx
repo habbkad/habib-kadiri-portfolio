@@ -1,97 +1,37 @@
-import { Badge } from "@/components/ui/badge";
-import { Code, Server, Database, Wrench, Users } from "lucide-react";
+const skillGroups = [
+  { category: "Frontend", skills: "React, Next.js, TypeScript, JavaScript (ES6+), Redux, TanStack Query, TanStack Table, Tailwind CSS, Vite, data visualisation, responsive UI, performance optimisation" },
+  { category: "Backend and APIs", skills: "Node.js, NestJS, Express, Python, FastAPI, Pydantic, REST and GraphQL API design, OpenAPI with typed clients, WebSockets, payment gateway integration" },
+  { category: "Databases", skills: "PostgreSQL, MySQL, MongoDB, TypeORM, SQLAlchemy, Mongoose, schema design, data migrations" },
+  { category: "Testing", skills: "Jest, Cypress, Playwright, unit, integration and end-to-end testing" },
+  { category: "Delivery and tools", skills: "AWS, Docker, CI/CD with GitHub Actions, Linux, Turborepo monorepos, monitoring, incident handling" },
+  { category: "Security", skills: "OAuth, JWT, RBAC, multi-tenant data isolation, GDPR, OWASP practices; MSc focus on cyber security" },
+  { category: "Mobile and AI", skills: "React Native, Expo, LLM-powered features with the OpenAI API, AI-assisted development" },
+  { category: "Collaboration", skills: "Code reviews, mentoring, engineering standards and documentation, Scrum and Agile delivery" },
+];
 
-const SkillsSection = () => {
-  const skillCategories = [
-    {
-      category: "Frontend",
-      skills: [
-        "React",
-        "React Native",
-        "JavaScript",
-        "HTML",
-        "CSS",
-        "Tailwind CSS",
-        "Next.js",
-      ],
-      icon: Code,
-      color: "from-blue-500/20 to-cyan-500/20",
-    },
-    {
-      category: "Backend",
-      skills: ["Node.js", "Express", "REST APIs", " GraphQL", "FastAPI", ,],
-      icon: Server,
-      color: "from-green-500/20 to-emerald-500/20",
-    },
-    {
-      category: "Databases",
-      skills: ["MongoDB", "PostgreSQL", "Firebase"],
-      icon: Database,
-      color: "from-purple-500/20 to-violet-500/20",
-    },
-    {
-      category: "Tools",
-      skills: ["Docker", "Git", "Postman", "CI/CD", "Api Dog"],
-      icon: Wrench,
-      color: "from-orange-500/20 to-red-500/20",
-    },
-    {
-      category: "Soft Skills",
-      skills: ["Mentorship", "Collaboration", "Problem-solving"],
-      icon: Users,
-      color: "from-pink-500/20 to-rose-500/20",
-    },
-  ];
-
-  return (
-    <section className="section-padding">
-      <div className="container-custom">
-        <div className="text-center mb-16 fade-in">
-          <h2 className="font-bold text-foreground mb-4">
-            Skills & Technologies
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-primary to-blue-600 mx-auto rounded-full"></div>
-          <p className="text-muted-foreground mt-6 max-w-2xl mx-auto">
-            A comprehensive toolkit for building modern, scalable applications
-          </p>
+const SkillsSection = () => (
+  <section id="skills" className="section-padding" aria-labelledby="skills-title">
+    <div className="container-custom">
+      <div className="section-heading mb-12">
+        <div>
+          <p className="section-kicker">Skills</p>
+          <h2 id="skills-title" className="mt-3 font-bold text-foreground">What I work with</h2>
         </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {skillCategories.map((category, index) => {
-            const IconComponent = category.icon;
-            return (
-              <div
-                key={index}
-                className={`group relative p-8 rounded-2xl border border-border/50 shadow-lg hover-lift fade-in-delay glass-effect bg-gradient-to-br ${category.color}`}
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="p-3 bg-primary/10 rounded-xl group-hover:bg-primary/20 transition-colors">
-                    <IconComponent className="h-6 w-6 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-semibold text-foreground">
-                    {category.category}
-                  </h3>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  {category.skills.map((skill, skillIndex) => (
-                    <Badge
-                      key={skillIndex}
-                      variant="secondary"
-                      className="px-3 py-1.5 text-sm font-medium hover:bg-primary hover:text-primary-foreground transition-all duration-300 cursor-default"
-                    >
-                      {skill}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        <p className="max-w-md leading-relaxed text-muted-foreground">
+          Grouped by where they sit in a product, from the interface to delivery.
+        </p>
       </div>
-    </section>
-  );
-};
+
+      <dl className="skill-list">
+        {skillGroups.map((group) => (
+          <div key={group.category} className="skill-row">
+            <dt>{group.category}</dt>
+            <dd>{group.skills}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+);
 
 export default SkillsSection;

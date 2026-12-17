@@ -13,33 +13,19 @@ import Footer from "@/components/Footer";
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar />
 
-      {/* Add pt-16 to account for fixed navbar */}
-      <div className="pt-16">
-        <div id="hero">
-          <HeroSection />
-        </div>
-        <div id="about">
-          <AboutSection />
-        </div>
-        <div id="skills">
-          <SkillsSection />
-        </div>
-        <div id="projects">
-          <ProjectsSection />
-        </div>
-        <div id="experience">
-          <ExperienceSection />
-        </div>
-        <div id="education">
-          <EducationSection />
-        </div>
-        <div id="contact">
-          <ContactSection />
-        </div>
-        <Footer />
-      </div>
+      <main id="main-content" tabIndex={-1}>
+        <HeroSection />
+        <AboutSection />
+        <SkillsSection />
+        <ProjectsSection />
+        <ExperienceSection />
+        <EducationSection />
+        <ContactSection />
+      </main>
+      <Footer />
     </div>
   );
 };

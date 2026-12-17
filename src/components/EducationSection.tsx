@@ -1,90 +1,68 @@
+const education = [
+  {
+    degree: "MSc Computer Science (Focus: Cyber Security)",
+    institution: "SRH University of Applied Sciences",
+    location: "Berlin, Germany",
+    period: "Sep 2024 – Apr 2026",
+    status: "Graduated",
+    description: "Specialised in cyber security and secure software development.",
+  },
+  {
+    degree: "Computer Engineering",
+    institution: "Ghana Communication Technology University",
+    location: "Accra, Ghana",
+    period: "Sep 2016 – Apr 2020",
+    status: "Completed",
+    description: "Foundation in computer engineering and software development.",
+  },
+  {
+    degree: "Software Engineering",
+    institution: "Codetrain Africa",
+    location: "Accra, Ghana",
+    period: "Jun 2017 – May 2018",
+    status: "Completed",
+    description: "Full-time software engineering programme covering web and mobile development.",
+  },
+];
 
-import { GraduationCap, MapPin } from "lucide-react";
+const languages = [
+  { name: "English", level: "C2, fluent" },
+  { name: "German", level: "A1, currently improving" },
+];
 
-const EducationSection = () => {
-  const education = [
-    {
-      degree: "MSc Computer Science (Cybersecurity)",
-      institution: "SRH University, Berlin",
-      location: "Berlin, Germany",
-      period: "2024 – Present",
-      description: "Specializing in cybersecurity with focus on secure software development",
-      status: "In Progress"
-    },
-    {
-      degree: "BSc Computer Engineering", 
-      institution: "Ghana Communication Technology University",
-      location: "Accra, Ghana",
-      period: "2016 – 2020",
-      description: "Foundation in computer engineering and software development principles",
-      status: "Completed"
-    }
-  ];
-
-  return (
-    <section className="section-padding bg-muted/30">
-      <div className="container-custom">
-        <div className="text-center mb-16 fade-in">
-          <h2 className="font-bold text-foreground mb-4">
-            Education
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-primary to-blue-600 mx-auto rounded-full"></div>
-          <p className="text-muted-foreground mt-6 max-w-2xl mx-auto">
-            Continuous learning journey in computer science and cybersecurity
-          </p>
-        </div>
-
-        <div className="max-w-4xl mx-auto space-y-8">
-          {education.map((edu, index) => (
-            <div key={index} className="flex gap-6 group fade-in-delay" style={{ animationDelay: `${index * 0.1}s` }}>
-              <div className="flex flex-col items-center">
-                <div className="w-4 h-4 bg-primary rounded-full group-hover:scale-125 transition-transform"></div>
-                {index < education.length - 1 && (
-                  <div className="w-0.5 h-20 bg-gradient-to-b from-primary to-border mt-2"></div>
-                )}
-              </div>
-              
-              <div className="flex-1 pb-8">
-                <div className="p-6 rounded-2xl border border-border/50 shadow-lg hover-lift glass-effect group-hover:border-primary/30 transition-all duration-300">
-                  <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-4">
-                    <div className="flex-1">
-                      <h3 className="text-xl font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
-                        {edu.degree}
-                      </h3>
-                      <div className="flex items-center gap-2 text-primary font-medium mb-2">
-                        <GraduationCap className="h-4 w-4" />
-                        {edu.institution}
-                      </div>
-                      <div className="flex items-center gap-2 text-muted-foreground text-sm">
-                        <MapPin className="h-4 w-4" />
-                        {edu.location}
-                      </div>
-                    </div>
-                    <div className="flex flex-col items-start lg:items-end gap-2 mt-3 lg:mt-0">
-                      <span className="text-sm font-medium bg-muted px-3 py-1 rounded-full text-muted-foreground">
-                        {edu.period}
-                      </span>
-                      <span className={`text-xs px-2 py-1 rounded-full font-medium ${
-                        edu.status === 'In Progress' 
-                          ? 'bg-primary/10 text-primary' 
-                          : 'bg-green-500/10 text-green-600 dark:text-green-400'
-                      }`}>
-                        {edu.status}
-                      </span>
-                    </div>
-                  </div>
-                  
-                  <p className="text-muted-foreground leading-relaxed">
-                    {edu.description}
-                  </p>
-                </div>
-              </div>
-            </div>
-          ))}
+const EducationSection = () => (
+  <section id="education" className="section-padding bg-muted/35" aria-labelledby="education-title">
+    <div className="container-custom">
+      <div className="section-heading mb-10">
+        <div>
+          <p className="section-kicker">Education</p>
+          <h2 id="education-title" className="mt-3 font-bold text-foreground">Education and languages</h2>
         </div>
       </div>
-    </section>
-  );
-};
+      <div className="grid max-w-6xl gap-x-12 md:grid-cols-2 xl:grid-cols-3">
+        {education.map((item) => (
+          <article key={item.degree} className="education-item">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <h3 className="text-lg font-semibold leading-snug text-foreground">{item.degree}</h3>
+                <p className="mt-2 font-medium text-primary">{item.institution}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{item.location}</p>
+              </div>
+              <span className="shrink-0 rounded-sm bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">{item.status}</span>
+            </div>
+            <p className="mt-5 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+            <p className="mt-4 font-mono text-xs text-muted-foreground">{item.period}</p>
+          </article>
+        ))}
+      </div>
+      <div className="mt-10 max-w-5xl">
+        <h3 className="text-lg font-semibold text-foreground">Languages</h3>
+        <ul className="mt-3 flex flex-wrap gap-x-8 gap-y-2 text-muted-foreground">
+          {languages.map((language) => <li key={language.name}><span className="font-medium text-foreground">{language.name}:</span> {language.level}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+);
 
 export default EducationSection;

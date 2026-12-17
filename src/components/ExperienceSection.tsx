@@ -1,122 +1,82 @@
-import { Building, Calendar } from "lucide-react";
+const experiences = [
+  {
+    title: "Full Stack Developer",
+    company: "Kutana Pay",
+    period: "Apr 2025 – Present",
+    location: "Berlin, Germany",
+    points: [
+      "Build data-heavy React/TypeScript dashboards and internal tools for operations teams, end to end from data model and backend APIs to UI and tests, in a regulated fintech environment.",
+      "Integrate third-party payment gateway APIs and manage data flow between frontend, backend services and the database, with security and GDPR built in.",
+      "Built a standardised reporting framework that gives stakeholders key performance metrics at a glance, and wrote the engineering standards and documentation the team relies on.",
+    ],
+  },
+  {
+    title: "Software Developer (Freelance)",
+    company: "Rewindbar",
+    period: "Apr 2024 – Mar 2025",
+    location: "Remote",
+    points: [
+      "Reduced project delivery time by 15% by refactoring the frontend architecture into reusable components and streamlining how business requirements became features.",
+      "Built a membership system end to end, with frontend and backend API integration, for a medical cosmetic agency website.",
+    ],
+  },
+  {
+    title: "Software Developer",
+    company: "Codetrain Africa",
+    period: "Jan 2021 – Mar 2024",
+    location: "Accra, Ghana",
+    points: [
+      "Increased user engagement by 25% by designing scalable React applications integrated with RESTful backend APIs.",
+      "Cut development time by 15% and removed manual testing from release workflows by introducing automated testing, CI/CD pipelines and Agile practices.",
+    ],
+  },
+  {
+    title: "Coding Bootcamp Instructor & Mentor",
+    company: "Codetrain Africa",
+    period: "Jan 2020 – Mar 2024",
+    location: "Accra, Ghana",
+    points: [
+      "Mentored and taught 400+ engineers in React, React Native, TypeScript, JavaScript and Node.js, contributing to a 90% placement rate in technology roles.",
+      "Designed a JavaScript/TypeScript curriculum for 150+ students, reaching 95% satisfaction and a 30% rise in average test scores.",
+      "Reviewed and debugged 10+ projects every week, giving clear, constructive code review feedback.",
+    ],
+  },
+];
 
-const ExperienceSection = () => {
-  const experiences = [
-    {
-      title: "Software Developer",
-      company: "Codetrain Africa",
-      period: "2020 – 2024",
-      description:
-        "Developed full-stack applications and mentored junior developers",
-      highlights: ["Full-stack development", "Team mentorship", "Code reviews"],
-    },
-    {
-      title: "Bootcamp Instructor",
-      company: "Codetrain Africa",
-      period: "2020 – 2024",
-      description:
-        "Taught programming fundamentals and web development to aspiring developers",
-      highlights: [
-        "Curriculum development",
-        "Student mentoring",
-        "Technical training",
-      ],
-    },
-    {
-      title: "Freelance Developer",
-      company: "Rewind-bar",
-      period: "2024 – 2025",
-      description:
-        "Built custom web solutions for various clients across different industries",
-      highlights: [
-        "Client management",
-        "Custom solutions",
-        "Cross-industry experience",
-      ],
-    },
-    {
-      title: "Full Stack Developer (Intern)",
-      company: "Kutana Pay",
-      period: "April 2025 – June 2025",
-      description:
-        "Worked on a team to develop a membership system for a Fintech agency",
-      highlights: [
-        "Client management",
-        "Custom solutions",
-        "Cross-industry experience",
-      ],
-    },
-  ];
-
-  return (
-    <section className="section-padding">
-      <div className="container-custom">
-        <div className="text-center mb-16 fade-in">
-          <h2 className="font-bold text-foreground mb-4">
-            Professional Experience
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-primary to-blue-600 mx-auto rounded-full"></div>
-          <p className="text-muted-foreground mt-6 max-w-2xl mx-auto">
-            4+ years of diverse experience in software development and education
-          </p>
+const ExperienceSection = () => (
+  <section id="experience" className="section-padding" aria-labelledby="experience-title">
+    <div className="container-custom">
+      <div className="section-heading mb-12">
+        <div>
+          <p className="section-kicker">Experience</p>
+          <h2 id="experience-title" className="mt-3 font-bold text-foreground">Professional experience</h2>
         </div>
-
-        <div className="max-w-4xl mx-auto space-y-8">
-          {experiences.map((exp, index) => (
-            <div
-              key={index}
-              className="flex gap-6 group fade-in-delay"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <div className="flex flex-col items-center">
-                <div className="w-4 h-4 bg-primary rounded-full group-hover:scale-125 transition-transform"></div>
-                {index < experiences.length - 1 && (
-                  <div className="w-0.5 h-20 bg-gradient-to-b from-primary to-border mt-2"></div>
-                )}
-              </div>
-
-              <div className="flex-1 pb-8">
-                <div className="p-6 rounded-2xl border border-border/50 shadow-lg hover-lift glass-effect group-hover:border-primary/30 transition-all duration-300">
-                  <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-4">
-                    <div>
-                      <h3 className="text-xl font-semibold text-foreground mb-1 group-hover:text-primary transition-colors">
-                        {exp.title}
-                      </h3>
-                      <div className="flex items-center gap-2 text-primary font-medium">
-                        <Building className="h-4 w-4" />
-                        {exp.company}
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2 text-muted-foreground mt-2 lg:mt-0">
-                      <Calendar className="h-4 w-4" />
-                      <span className="text-sm font-medium bg-muted px-3 py-1 rounded-full">
-                        {exp.period}
-                      </span>
-                    </div>
-                  </div>
-
-                  <p className="text-muted-foreground mb-4 leading-relaxed">
-                    {exp.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2">
-                    {exp.highlights.map((highlight, highlightIndex) => (
-                      <span
-                        key={highlightIndex}
-                        className="text-xs px-3 py-1 bg-primary/10 text-primary rounded-full font-medium"
-                      >
-                        {highlight}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+        <p className="max-w-md leading-relaxed text-muted-foreground">
+          Product engineering, payments and technical education across Berlin and Accra.
+        </p>
       </div>
-    </section>
-  );
-};
+
+      <div className="max-w-5xl">
+        {experiences.map((experience) => (
+          <article key={`${experience.company}-${experience.title}`} className="experience-row">
+            <div className="experience-row__meta">
+              <p className="font-mono text-sm font-medium text-foreground">{experience.period}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{experience.location}</p>
+            </div>
+            <div>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <h3 className="text-xl font-semibold tracking-tight text-foreground">{experience.title}</h3>
+                <p className="font-medium text-primary">{experience.company}</p>
+              </div>
+              <ul className="experience-points">
+                {experience.points.map((point) => <li key={point}>{point}</li>)}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default ExperienceSection;

@@ -1,73 +1,43 @@
-# Welcome to your Lovable project
+# Habib Kadiri — Portfolio
 
-## Project info
+A responsive portfolio for Habib Kadiri, a Berlin-based full-stack developer. The site presents selected applications, technical skills, professional experience, education, and contact details.
 
-**URL**: https://lovable.dev/projects/1d6d4b08-f247-4665-9298-21bf079d3b92
-
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/1d6d4b08-f247-4665-9298-21bf079d3b92) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Run locally
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+npm ci
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Vite prints the local development URL after startup.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Build and check
 
-**Use GitHub Codespaces**
+```sh
+npm run build
+npm run lint
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Project screenshots
 
-## What technologies are used for this project?
+Project data lives in `src/data/projects.ts`. Screenshots are WebP files in `public/projects/<project-slug>/`. Each one is traced to its source in [docs/screenshot-inventory.md](docs/screenshot-inventory.md). Only use captures of the running app or its verified live deployment, and label anything else as an illustration.
 
-This project is built with:
+Project dialogs can be linked directly, for example `#projects/taskboard`.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## CV
 
-## How can I deploy this project?
+The CV source is `resume/cv.html`, a single-column, ATS-friendly layout. After editing it, export the PDF that the site serves:
 
-Simply open [Lovable](https://lovable.dev/projects/1d6d4b08-f247-4665-9298-21bf079d3b92) and click on Share -> Publish.
+```sh
+npm run cv
+```
 
-## Can I connect a custom domain to my Lovable project?
+This prints `public/cv.pdf` with headless Chrome. Set `CHROME_PATH` if Chrome is not in the default macOS or Linux location.
 
-Yes, you can!
+## Deploy
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+The project is configured for GitHub Pages at `https://habbkad.github.io/habib-kadiri-portfolio`. Build the production site with `npm run build`; `npm run deploy` publishes the `dist` directory.
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+## Stack
+
+React, TypeScript, Vite, Tailwind CSS, shadcn/ui, and Lucide icons.

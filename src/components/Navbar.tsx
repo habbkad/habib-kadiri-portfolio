@@ -1,139 +1,93 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { Download, Menu, Moon, Sun, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
-import { Moon, Sun } from "lucide-react";
+
+const navItems = [
+  { name: "About", href: "#about" },
+  { name: "Skills", href: "#skills" },
+  { name: "Projects", href: "#projects" },
+  { name: "Experience", href: "#experience" },
+  { name: "Contact", href: "#contact" },
+];
 
 const Navbar = () => {
   const [isDark, setIsDark] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  const navItems = [
-    { name: "Home", href: "#hero" },
-    { name: "About", href: "#about" },
-    { name: "Skills", href: "#skills" },
-    { name: "Projects", href: "#projects" },
-    { name: "Experience", href: "#experience" },
-    { name: "Education", href: "#education" },
-    { name: "Contact", href: "#contact" },
-  ];
-
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia(
-      "(prefers-color-scheme: dark)"
-    ).matches;
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     const shouldBeDark = savedTheme === "dark" || (!savedTheme && prefersDark);
-
     setIsDark(shouldBeDark);
     document.documentElement.classList.toggle("dark", shouldBeDark);
   }, []);
 
-  const toggleTheme = () => {
-    const newTheme = !isDark;
-    setIsDark(newTheme);
-    document.documentElement.classList.toggle("dark", newTheme);
-    localStorage.setItem("theme", newTheme ? "dark" : "light");
-  };
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-    setIsOpen(false);
+  const toggleTheme = () => {
+    const nextDark = !isDark;
+    setIsDark(nextDark);
+    document.documentElement.classList.toggle("dark", nextDark);
+    localStorage.setItem("theme", nextDark ? "dark" : "light");
   };
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-background/95 backdrop-blur-lg border-b border-border/50 shadow-lg"
-          : "bg-background/80 backdrop-blur-sm"
-      }`}
-    >
-      <div className="container-custom">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo/Name */}
-          <div className="flex-shrink-0">
-            <h1 className="text-xl font-bold text-foreground hover:text-primary transition-colors cursor-pointer">
-              Habib Kadiri
-            </h1>
-          </div>
+    <header className={`site-header fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${
+      isScrolled ? "is-scrolled border-border/80 bg-background/90 shadow-sm backdrop-blur-md" : "border-transparent bg-background/70 backdrop-blur-sm"
+    }`}>
+      <nav className="container-custom flex h-16 items-center justify-between" aria-label="Main navigation">
+        <a href="#hero" onClick={() => setIsOpen(false)} className="text-base font-bold tracking-tight text-foreground">
+          Habib Kadiri<span className="text-primary">.</span>
+        </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:block">
-            <div className="flex items-center space-x-1">
-              {navItems.map((item) => (
-                <Button
-                  key={item.name}
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => scrollToSection(item.href)}
-                  className="text-sm font-medium text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all duration-300 relative group"
-                >
-                  {item.name}
-                  <span className="absolute bottom-0 left-1/2 w-0 h-0.5 bg-primary group-hover:w-full group-hover:left-0 transition-all duration-300"></span>
-                </Button>
-              ))}
-            </div>
-          </div>
-
-          {/* Mobile menu button */}
-          <div className="md:hidden">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setIsOpen(!isOpen)}
-              className="hover:bg-primary/10 transition-colors"
-            >
-              {isOpen ? (
-                <X className="h-5 w-5" />
-              ) : (
-                <Menu className="h-5 w-5" />
-              )}
-            </Button>
-          </div>
-          <Button
-            onClick={toggleTheme}
-            variant="outline"
-            size="icon"
-            className="fixed top-20 right-7 z-40 bg-background/80 backdrop-blur-sm"
-          >
-            {isDark ? (
-              <Sun className="h-4 w-4" />
-            ) : (
-              <Moon className="h-4 w-4" />
-            )}
+        <div className="hidden items-center gap-6 md:flex">
+          {navItems.map((item) => (
+            <a key={item.name} href={item.href} className="nav-link" onClick={() => setIsOpen(false)}>
+              {item.name}
+            </a>
+          ))}
+          <a className="nav-resume" href={`${import.meta.env.BASE_URL}cv.pdf`} download="Habib-Kadiri-Resume-Fullstack.pdf"><Download aria-hidden="true" /> Resume</a>
+          <Button aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"} onClick={toggleTheme} variant="ghost" size="icon" className="h-9 w-9">
+            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </Button>
         </div>
-        {/* Mobile Navigation */}
-        {isOpen && (
-          <div className="md:hidden border-t border-border/50">
-            <div className="px-2 pt-2 pb-3 space-y-1 bg-background/95 backdrop-blur-lg">
-              {navItems.map((item) => (
-                <Button
-                  key={item.name}
-                  variant="ghost"
-                  onClick={() => scrollToSection(item.href)}
-                  className="w-full justify-start text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all duration-300"
-                >
-                  {item.name}
-                </Button>
-              ))}
-            </div>
+
+        <div className="flex items-center gap-1 md:hidden">
+          <Button aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"} onClick={toggleTheme} variant="ghost" size="icon" className="h-9 w-9">
+            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </Button>
+        </div>
+      </nav>
+
+      {isOpen && (
+        <div id="mobile-navigation" className="border-t border-border bg-background px-6 py-3 md:hidden">
+          <div className="container-custom flex flex-col">
+            {navItems.map((item) => (
+              <a key={item.name} href={item.href} className="rounded-md px-2 py-3 text-left text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground" onClick={() => setIsOpen(false)}>
+                {item.name}
+              </a>
+            ))}
+            <a className="mobile-resume" href={`${import.meta.env.BASE_URL}cv.pdf`} download="Habib-Kadiri-Resume-Fullstack.pdf"><Download aria-hidden="true" /> Download CV</a>
           </div>
-        )}{" "}
-      </div>
-    </nav>
+        </div>
+      )}
+    </header>
   );
 };
 

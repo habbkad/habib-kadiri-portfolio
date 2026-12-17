@@ -1,96 +1,68 @@
 import { Button } from "@/components/ui/button";
 import { MapPin, Download, ArrowRight } from "lucide-react";
-import me from "@/assets/me.png"; // Assuming you have a local image asset
+import me from "@/assets/me.png";
 
 const HeroSection = () => {
   const scrollToContact = () => {
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const downloadCV = () => {
-    console.log("CV download triggered");
-  };
-
   return (
-    <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
-      {/* Background Elements */}
-      <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-muted/20"></div>
-      <div className="absolute top-20 right-20 w-72 h-72 bg-primary/5 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-20 left-20 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl"></div>
+    <section id="hero" className="hero-section">
+      <div className="container-custom hero-section__grid">
+        <div className="hero-copy">
+          <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+            <span className="availability-dot" aria-hidden="true" />
+            Full Stack Engineer · Berlin, Germany
+          </div>
+          <h1 className="mt-7 max-w-3xl text-[clamp(3.2rem,7vw,6.6rem)] font-extrabold leading-[0.98] tracking-[-0.065em] text-foreground">
+            Habib Kadiri
+          </h1>
+          <p className="mt-7 max-w-2xl text-2xl font-semibold leading-snug tracking-tight text-foreground md:text-3xl">
+            I build web products end to end: data model, API, interface, tests and deployment.
+          </p>
+          <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground md:text-lg">
+            Full Stack Developer at Kutana Pay, building React and TypeScript dashboards, backend APIs and payment gateway integrations in regulated fintech.
+          </p>
 
-      <div className="container-custom relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Content */}
-          <div className="text-center lg:text-left space-y-8 fade-in">
-            <div className="space-y-6">
-              <div className="space-y-2">
-                <p className="text-sm uppercase tracking-wide text-muted-foreground font-medium">
-                  Full-Stack Software Developer
-                </p>
-                <h1 className="font-bold text-foreground leading-tight">
-                  Habib <span className="gradient-text">Kadiri</span>
-                </h1>
-              </div>
-
-              <p className="text-lg md:text-xl text-muted-foreground max-w-lg leading-relaxed">
-                Building scalable, user-focused solutions with modern
-                technologies and clean architecture.
-              </p>
-            </div>
-
-            <div className="flex items-center justify-center lg:justify-start gap-2 text-muted-foreground">
-              <MapPin className="h-4 w-4 text-primary" />
-              <span className="text-sm font-medium">Berlin, Germany</span>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <a href="/cv.pdf">
-                {" "}
-                <Button
-                  onClick={downloadCV}
-                  size="lg"
-                  className="group shadow-lg hover:shadow-xl transition-all duration-300"
-                >
-                  <Download className="h-4 w-4 mr-2 group-hover:animate-bounce" />
-                  Download CV
-                </Button>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button asChild size="lg" className="h-12 rounded-md px-5 shadow-none">
+              <a href={`${import.meta.env.BASE_URL}cv.pdf`} download="Habib-Kadiri-Resume-Fullstack.pdf">
+                <Download className="mr-2 h-4 w-4" /> Download CV
               </a>
-
-              <Button
-                variant="outline"
-                onClick={scrollToContact}
-                size="lg"
-                className="group glass-effect hover:bg-primary hover:text-primary-foreground transition-all duration-300"
-              >
-                Contact Me
-                <ArrowRight className="h-4 w-4 ml-2 group-hover:translate-x-1 transition-transform" />
-              </Button>
-            </div>
+            </Button>
+            <Button
+              variant="outline"
+              onClick={scrollToContact}
+              size="lg"
+              className="h-12 rounded-md !border-white/30 !bg-transparent !text-white px-5 hover:!bg-white/10"
+            >
+              Contact me <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
           </div>
 
-          {/* Profile Image */}
-          <div className="flex justify-center lg:justify-end fade-in-delay">
-            <div className="relative">
-              <div className="w-80 h-80 lg:w-96 lg:h-96 rounded-3xl bg-gradient-to-br from-primary/10 via-primary/20 to-primary/30 shadow-2xl overflow-hidden border border-border/50 hover-lift">
-                <img
-                  src={me}
-                  alt="Habib Kadiri"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-
-              {/* Floating Badge */}
-              <div className="absolute -bottom-4 -right-4 w-20 h-20 bg-primary rounded-2xl shadow-xl flex flex-col items-center justify-center border-4 border-background hover-lift">
-                <span className="text-primary-foreground font-bold text-lg">
-                  3+
-                </span>
-                <span className="text-primary-foreground text-xs">Years</span>
-              </div>
-
-              {/* Decorative Elements */}
-              <div className="absolute -top-4 -left-4 w-16 h-16 bg-blue-500/20 rounded-full blur-sm"></div>
-              <div className="absolute top-1/2 -right-8 w-8 h-8 bg-primary/30 rounded-full"></div>
+          <div className="mt-11 flex flex-wrap gap-x-10 gap-y-5 border-t border-border pt-6">
+            <div>
+              <p className="text-2xl font-bold tracking-tight text-foreground">5+ years</p>
+              <p className="mt-1 text-sm text-muted-foreground">shipping production software</p>
             </div>
+            <div className="hidden h-10 w-px bg-border sm:block" aria-hidden="true" />
+            <div>
+              <p className="text-2xl font-bold tracking-tight text-foreground">400+</p>
+              <p className="mt-1 text-sm text-muted-foreground">engineers mentored</p>
+            </div>
+            <div className="flex items-center gap-2 text-sm text-muted-foreground sm:ml-auto">
+              <MapPin className="h-4 w-4 text-primary" /> Berlin, Germany
+            </div>
+          </div>
+        </div>
+
+        <div className="hero-portrait">
+          <div className="hero-portrait__backdrop" aria-hidden="true" />
+          <img src={me} alt="Habib Kadiri" {...{ fetchpriority: "high" }} />
+          <div className="hero-portrait__caption">
+            <span>TypeScript · React · Node.js · Python</span>
+            <span className="font-mono">Fintech</span>
           </div>
         </div>
       </div>
