@@ -1,40 +1,19 @@
-name: Tests
+name: portfolio_site
 
 on:
   pull_request:
-  push:
-    branches: [develop, main]
-
-permissions:
-  contents: read
-
-concurrency:
-  group: tests-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    branches:
+      - main
 
 jobs:
   test:
-    name: Tests
-    runs-on: jog
-    timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: .
+    runs-on: ubuntu-latest
+    container:
+      image: node:22
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v4
         with:
-          persist-credentials: false
-
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: "22"
-
-      - name: Install dependencies
-        run: npm ci --no-audit --no-fund
-
-      - name: Unit tests
-        run: npm test
-
-      # tsc plus the production bundle, so type errors and broken imports fail the pull request.
-      - name: Build
-        run: npm run build
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
