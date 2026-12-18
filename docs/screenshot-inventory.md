@@ -25,9 +25,6 @@ Every image in `public/projects/` is listed here with where it came from. Captur
 | Book Reader | `book-reader/settings.webp` | Reader settings | Same export | Screenshot |
 | Recipe Rendezvous | `recipe-rendezvous/finder.webp` | Recipe finder form | Live site recipe-rendezvous-kitchen-creator-9.vercel.app | Screenshot (UI only; generation unavailable on live site) |
 | Recipe Rendezvous | `recipe-rendezvous/about.webp` | About page | Live site, reached through in-app navigation | Screenshot |
-| AI Interview Assistant | `ai-interview/mock-interview.webp` | Mock interview setup | Local Vite build of private repo `ai-interview` | Screenshot (prototype, simulated responses) |
-| AI Interview Assistant | `ai-interview/live-interview.webp` | Live interview workspace | Same build | Screenshot |
-| AI Interview Assistant | `ai-interview/profile.webp` | Profile preferences | Same build | Screenshot |
 | Rewindbar | `rewindbar/home.webp` | Home | Local `gatsby build` of private repo `rewindbar-website` (last commit June 2024). Requests outside localhost and Google Fonts were blocked. | Screenshot |
 | Rewindbar | `rewindbar/services.webp` | Services overview | Same build | Screenshot |
 | Rewindbar | `rewindbar/pricing.webp` | Pricing | Same build | Screenshot |
